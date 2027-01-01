@@ -402,7 +402,7 @@ export function AnimatedTree() {
   return (
     <div
       ref={containerRef}
-      className="relative flex w-full max-w-[760px] items-center justify-center lg:scale-110"
+      className="relative flex w-full max-w-[240px] items-center justify-center sm:max-w-[400px] lg:max-w-[760px] lg:scale-110"
       style={{ perspective: '1000px' }}
     >
       <motion.div

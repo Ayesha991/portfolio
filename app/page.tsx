@@ -109,7 +109,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex justify-center lg:col-span-6 lg:translate-x-28 lg:translate-y-4 lg:justify-end">
+            <div className="flex -translate-x-10 justify-center lg:col-span-6 lg:translate-x-28 lg:translate-y-4 lg:justify-end">
               <AnimatedTree />
             </div>
           </div>
