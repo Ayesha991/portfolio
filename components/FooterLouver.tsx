@@ -83,7 +83,7 @@ export function FooterLouver() {
                 rel="noopener noreferrer"
                 className="text-sage transition-colors hover:text-cream"
               >
-                {contact.linkedinLabel} ↗
+                LinkedIn
               </a>
               <a
                 href={contact.github}
@@ -91,7 +91,7 @@ export function FooterLouver() {
                 rel="noopener noreferrer"
                 className="text-sage transition-colors hover:text-cream"
               >
-                {contact.githubLabel} ↗
+                GitHub
               </a>
             </div>
           </div>
