@@ -7,6 +7,7 @@ import { HeroLouverReveal } from "@/components/HeroLouverReveal";
 import { TechEcosystemHub } from "@/components/TechEcosystemHub";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { SkillsCarousel3D } from "@/components/SkillsCarousel3D";
+import { EducationTimeline } from "@/components/EducationTimeline";
 
 export default function Home() {
   const { name, role, location, summary, contact, skills, projects, education } =
@@ -164,6 +165,9 @@ export default function Home() {
       </div>
 
       <main className="relative z-10 flex-1 rounded-t-[2.5rem] bg-cream shadow-[0_-24px_60px_rgba(9,33,27,0.22)]">
+        {/* Education Section */}
+        <EducationTimeline />
+
         <TechEcosystemHub />
 
         {/* Skills Section */}
@@ -171,38 +175,6 @@ export default function Home() {
 
         {/* Projects Section */}
         <FeaturedProjects />
-
-        {/* Education Section */}
-        <section
-          id="education"
-          className="relative z-20 bg-cream mx-auto max-w-6xl px-6 py-20"
-        >
-          <h2 className="font-serif text-4xl font-semibold text-forest">
-            Education
-          </h2>
-
-          <div className="mt-8 space-y-4">
-            {education.map((edu) => (
-              <div
-                key={edu.degree}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-sage/45 bg-white/70 p-7 sm:flex-row sm:items-center"
-              >
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold text-forest">
-                    {edu.degree}
-                  </h3>
-                  <p className="mt-1 text-base font-medium text-emerald">
-                    {edu.institution}
-                  </p>
-                  <p className="mt-1 text-sm text-forest/70">{edu.location}</p>
-                </div>
-                <span className="inline-flex self-start rounded-full border border-sand bg-sand/30 px-4 py-1.5 font-mono text-xs font-medium text-forest sm:self-center">
-                  {edu.period}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
       </main>
 
       {/* Contact & Footer */}
