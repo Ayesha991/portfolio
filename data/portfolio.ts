@@ -3,6 +3,10 @@ export interface Project {
   subtitle?: string;
   url?: string;
   domain?: string;
+  media?: {
+    type: "image" | "video";
+    src: string;
+  };
   stack: string[];
   highlights: string[];
   featured?: boolean;

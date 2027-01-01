@@ -5,6 +5,7 @@ import { HeroPixelGrid } from "@/components/HeroPixelGrid";
 import { SkillsMarquee } from "@/components/SkillsMarquee";
 import { HeroLouverReveal } from "@/components/HeroLouverReveal";
 import { TechEcosystemHub } from "@/components/TechEcosystemHub";
+import { FeaturedProjects } from "@/components/FeaturedProjects";
 
 export default function Home() {
   const { name, role, location, summary, contact, skills, projects, education } =
@@ -206,87 +207,7 @@ export default function Home() {
         </section>
 
         {/* Projects Section */}
-        <section
-          id="projects"
-          className="border-y border-sage/30 bg-sand/20 py-20"
-        >
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-emerald">
-                  Selected Work
-                </p>
-                <h2 className="mt-2 font-serif text-4xl font-semibold text-forest">
-                  Featured Projects
-                </h2>
-              </div>
-              <p className="max-w-md text-sm text-forest/75">
-                Production client websites, bilingual English/Arabic (RTL) web
-                applications, and full-stack platforms.
-              </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              {projects.map((project, index) => (
-                <article
-                  key={project.title}
-                  className={`flex flex-col justify-between rounded-2xl border border-sage/45 bg-cream p-7 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald ${
-                    index === 0 ? "md:col-span-2" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
-                        <h3 className="font-serif text-3xl font-semibold text-forest">
-                          {project.title}
-                        </h3>
-                        {project.subtitle && (
-                          <p className="mt-1 text-sm font-medium text-emerald">
-                            {project.subtitle}
-                          </p>
-                        )}
-                      </div>
-
-                      {project.url && project.domain && (
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-medium text-cream transition-colors hover:bg-emerald"
-                        >
-                          {project.domain} ↗
-                        </a>
-                      )}
-                    </div>
-
-                    <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-forest/85">
-                      {project.highlights.map((point) => (
-                        <li key={point} className="flex gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald"
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-sage/30 pt-5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-sage/25 px-2.5 py-1 font-mono text-xs text-forest"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FeaturedProjects />
 
         {/* Education Section */}
         <section id="education" className="mx-auto max-w-6xl px-6 py-20">
