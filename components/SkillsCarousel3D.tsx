@@ -5,34 +5,16 @@ import { portfolioData } from '@/data/portfolio';
 
 const cardThemes = [
   {
-    bg: 'bg-forest',
+    bg: 'bg-[#09211B]',
     text: 'text-cream',
-    sub: 'text-sand',
-    pill: 'border-sage/35 bg-emerald/35 text-cream',
-  },
-  {
-    bg: 'bg-cream',
-    text: 'text-forest',
-    sub: 'text-emerald',
-    pill: 'border-sage/50 bg-white text-forest',
-  },
-  {
-    bg: 'bg-emerald',
-    text: 'text-cream',
-    sub: 'text-sand',
-    pill: 'border-cream/25 bg-forest/35 text-cream',
+    sub: 'text-sage',
+    pill: 'border-sage/30 bg-emerald/25 text-sand',
   },
   {
     bg: 'bg-sand',
     text: 'text-forest',
     sub: 'text-forest/80',
     pill: 'border-forest/20 bg-cream/80 text-forest',
-  },
-  {
-    bg: 'bg-[#09211B]',
-    text: 'text-cream',
-    sub: 'text-sage',
-    pill: 'border-sage/30 bg-emerald/25 text-sand',
   },
 ];
 
