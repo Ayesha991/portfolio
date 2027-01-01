@@ -193,7 +193,7 @@ export function TechEcosystemHub() {
             }}
             className="group absolute -translate-x-1/2 -translate-y-1/2"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald text-cream shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:bg-forest sm:h-14 sm:w-14 sm:rounded-2xl">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald text-cream shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:bg-forest [&>svg]:h-3.5 [&>svg]:w-3.5 sm:h-14 sm:w-14 sm:rounded-2xl sm:[&>svg]:h-6 sm:[&>svg]:w-6">
               {node.icon}
             </div>
           </div>
@@ -204,11 +204,11 @@ export function TechEcosystemHub() {
           style={{ left: '50%', top: '50%' }}
           className="absolute -translate-x-1/2 -translate-y-1/2"
         >
-          <div className="rounded-3xl bg-sage/20 p-2.5 sm:p-3.5">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-forest text-sand shadow-md sm:h-24 sm:w-24 sm:rounded-3xl">
+          <div className="rounded-2xl bg-sage/20 p-1.5 sm:rounded-3xl sm:p-3.5">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-forest text-sand shadow-md sm:h-24 sm:w-24 sm:rounded-3xl">
               <svg
                 viewBox="0 0 24 24"
-                className="h-8 w-8 sm:h-10 sm:w-10"
+                className="h-5 w-5 sm:h-10 sm:w-10"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
