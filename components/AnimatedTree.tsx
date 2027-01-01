@@ -2,6 +2,14 @@
 
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
+import {
+  SiReact,
+  SiNuxt,
+  SiNodedotjs,
+  SiSanity,
+  SiMongodb,
+  SiTypescript,
+} from 'react-icons/si';
 
 // ─── Champagne Tree Animation Component ──────────────────────────────────────
 
@@ -51,7 +59,7 @@ const treeNodes = [
   {
     id: 'frontend',
     label: 'React & Nuxt',
-    icon: '⚡',
+    Icon: SiReact,
     color: '#123D32',
     glow: '#D9C6A0',
     x: 520,
@@ -63,7 +71,7 @@ const treeNodes = [
   {
     id: 'bilingual',
     label: 'Bilingual RTL',
-    icon: '🌐',
+    Icon: SiNuxt,
     color: '#236B55',
     glow: '#D9C6A0',
     x: 250,
@@ -75,7 +83,7 @@ const treeNodes = [
   {
     id: 'backend',
     label: 'Node & FastAPI',
-    icon: '⚙️',
+    Icon: SiNodedotjs,
     color: '#123D32',
     glow: '#D9C6A0',
     x: 580,
@@ -87,7 +95,7 @@ const treeNodes = [
   {
     id: 'cms',
     label: 'Sanity CMS',
-    icon: '🧩',
+    Icon: SiSanity,
     color: '#236B55',
     glow: '#D9C6A0',
     x: 190,
@@ -99,7 +107,7 @@ const treeNodes = [
   {
     id: 'databases',
     label: 'MongoDB & SQL',
-    icon: '🗄️',
+    Icon: SiMongodb,
     color: '#123D32',
     glow: '#D9C6A0',
     x: 620,
@@ -111,7 +119,7 @@ const treeNodes = [
   {
     id: 'forensics',
     label: 'TypeScript',
-    icon: '✦',
+    Icon: SiTypescript,
     color: '#236B55',
     glow: '#D9C6A0',
     x: 540,
@@ -347,16 +355,17 @@ function SkillNode({
         strokeWidth={isHovered ? 3 : 2}
         filter="url(#fglow)"
       />
-      <text
-        x={node.x}
-        y={node.y + 5}
-        textAnchor="middle"
-        fontSize="14"
-        fill="#FAF8F1"
-        className="select-none pointer-events-none"
+      <foreignObject
+        x={node.x - 10}
+        y={node.y - 10}
+        width={20}
+        height={20}
+        className="pointer-events-none"
       >
-        {node.icon}
-      </text>
+        <div className="flex h-full w-full items-center justify-center text-[#FAF8F1]">
+          <node.Icon className="h-4 w-4" />
+        </div>
+      </foreignObject>
     </motion.g>
   );
 }
