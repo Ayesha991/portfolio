@@ -23,9 +23,10 @@ export function HeroPixelGrid() {
     let animId = 0;
     let width = 0;
     let height = 0;
+    let inView = true;
     const mouse = { x: -999, y: -999, active: false };
 
-    const nodes: Node[] = Array.from({ length: 44 }, (_, i) => ({
+    const nodes: Node[] = Array.from({ length: 26 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
       vx: (Math.random() - 0.5) * 0.00045,
@@ -65,6 +66,10 @@ export function HeroPixelGrid() {
     const mouseDist = 170;
 
     const render = () => {
+      if (!inView) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
 
       // Update positions
@@ -141,10 +146,19 @@ export function HeroPixelGrid() {
       animId = requestAnimationFrame(render);
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+
     animId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
       parent?.removeEventListener('mousemove', onMove);
       parent?.removeEventListener('mouseleave', onLeave);

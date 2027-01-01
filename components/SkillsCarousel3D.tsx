@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { portfolioData } from '@/data/portfolio';
 
 const cardThemes = [
@@ -24,19 +24,21 @@ export function SkillsCarousel3D() {
   const stepAngle = 360 / count;
   const radius = 380;
 
-  const [rotationY, setRotationY] = useState(0);
+  const ringRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
   const dragStartX = useRef(0);
   const dragStartRot = useRef(0);
   const rotRef = useRef(0);
 
-  // Continuous idle auto-spin
+  // Continuous idle auto-spin via direct DOM transform (0 React re-renders/frame)
   useEffect(() => {
     let animId = 0;
     const tick = () => {
       if (!isDragging.current) {
         rotRef.current -= 0.14;
-        setRotationY(rotRef.current);
+        if (ringRef.current) {
+          ringRef.current.style.transform = `rotateX(-18deg) rotateZ(-3deg) rotateY(${rotRef.current}deg)`;
+        }
       }
       animId = requestAnimationFrame(tick);
     };
@@ -55,7 +57,9 @@ export function SkillsCarousel3D() {
     if (!isDragging.current) return;
     const dx = e.clientX - dragStartX.current;
     rotRef.current = dragStartRot.current + dx * 0.35;
-    setRotationY(rotRef.current);
+    if (ringRef.current) {
+      ringRef.current.style.transform = `rotateX(-18deg) rotateZ(-3deg) rotateY(${rotRef.current}deg)`;
+    }
   };
 
   const handlePointerUp = () => {
@@ -80,10 +84,11 @@ export function SkillsCarousel3D() {
         style={{ perspective: '850px' }}
       >
         <div
-          className="relative h-[190px] w-[175px] sm:h-[210px] sm:w-[195px]"
+          ref={ringRef}
+          className="relative h-[190px] w-[175px] will-change-transform sm:h-[210px] sm:w-[195px]"
           style={{
             transformStyle: 'preserve-3d',
-            transform: `rotateX(-18deg) rotateZ(-3deg) rotateY(${rotationY}deg)`,
+            transform: 'rotateX(-18deg) rotateZ(-3deg) rotateY(0deg)',
           }}
         >
           {ringCards.map((group, index) => {
