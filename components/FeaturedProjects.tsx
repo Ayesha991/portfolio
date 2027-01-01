@@ -54,10 +54,10 @@ export function FeaturedProjects() {
       id="projects"
       aria-roledescription="carousel"
       aria-label="Featured Projects"
-      className="relative overflow-hidden border-y border-sage/30 bg-sand/20 py-20"
+      className="relative mt-36 overflow-hidden border-y border-sage/30 bg-sand/20 pt-16 pb-20"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="mb-2 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-serif text-4xl font-semibold text-forest">
               Featured Projects
@@ -110,7 +110,7 @@ export function FeaturedProjects() {
             }, 350);
           }
         }}
-        className="relative mx-auto flex h-[320px] w-full max-w-6xl touch-pan-y select-none items-center justify-center sm:h-[380px] md:h-[410px]"
+        className="relative mx-auto flex h-[240px] w-full max-w-6xl touch-pan-y select-none items-center justify-center sm:h-[280px] md:h-[300px]"
       >
         {projects.map((project, index) => {
           const offset = getOffset(index);
@@ -240,12 +240,12 @@ export function FeaturedProjects() {
                   href={activeProject.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-sand/40 bg-gradient-to-r from-forest to-emerald px-7 py-3 text-xs font-semibold uppercase tracking-widest text-cream shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-emerald bg-transparent px-7 py-3 text-xs font-semibold uppercase tracking-widest text-forest transition-all hover:-translate-y-0.5 hover:bg-emerald hover:text-cream"
                 >
                   <span>Visit {activeProject.domain}</span>
                   <span
                     aria-hidden="true"
-                    className="text-sand transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="text-emerald transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sand"
                   >
                     ↗
                   </span>

@@ -6,6 +6,7 @@ import { SkillsMarquee } from "@/components/SkillsMarquee";
 import { HeroLouverReveal } from "@/components/HeroLouverReveal";
 import { TechEcosystemHub } from "@/components/TechEcosystemHub";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
+import { SkillsCarousel3D } from "@/components/SkillsCarousel3D";
 
 export default function Home() {
   const { name, role, location, summary, contact, skills, projects, education } =
@@ -166,48 +167,16 @@ export default function Home() {
         <TechEcosystemHub />
 
         {/* Skills Section */}
-        <section id="skills" className="mx-auto max-w-6xl px-6 py-20">
-          <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="font-serif text-4xl font-semibold text-forest">
-                Skills & Technologies
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-forest/75">
-              End-to-end capabilities across modern frontend frameworks,
-              server-side APIs, databases, and headless CMS workflows.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-2xl border border-sage/40 bg-white/70 p-6 shadow-xs transition-colors hover:border-emerald/50"
-              >
-                <h3 className="font-serif text-2xl font-semibold text-forest">
-                  {group.category}
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-sage/40 bg-cream px-3 py-1 text-xs font-medium text-forest"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <SkillsCarousel3D />
 
         {/* Projects Section */}
         <FeaturedProjects />
 
         {/* Education Section */}
-        <section id="education" className="mx-auto max-w-6xl px-6 py-20">
+        <section
+          id="education"
+          className="relative z-20 bg-cream mx-auto max-w-6xl px-6 py-20"
+        >
           <h2 className="font-serif text-4xl font-semibold text-forest">
             Education
           </h2>
@@ -237,7 +206,7 @@ export default function Home() {
       </main>
 
       {/* Contact & Footer */}
-      <footer id="contact" className="relative z-10 bg-forest text-cream">
+      <footer id="contact" className="relative z-20 bg-forest text-cream">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
