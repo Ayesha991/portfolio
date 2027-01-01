@@ -76,7 +76,7 @@ export function SkillsCarousel3D() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative mx-auto flex h-[380px] w-full cursor-grab touch-pan-y select-none items-center justify-center active:cursor-grabbing sm:h-[420px]"
+        className="relative mx-auto flex h-[280px] w-full scale-[0.58] cursor-grab touch-pan-y select-none items-center justify-center active:cursor-grabbing sm:h-[420px] sm:scale-100"
         style={{ perspective: '850px' }}
       >
         <div
