@@ -64,13 +64,6 @@ export function FooterLouver() {
             <div className="flex flex-wrap items-center gap-5">
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-sand px-7 py-3 text-sm font-semibold text-forest transition-transform hover:-translate-y-0.5 hover:bg-cream"
-              >
-                <span>Start a project</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={`mailto:${contact.email}`}
                 className="text-base font-medium text-cream underline decoration-sage/50 underline-offset-4 transition-colors hover:text-sand"
               >
                 {contact.email}
