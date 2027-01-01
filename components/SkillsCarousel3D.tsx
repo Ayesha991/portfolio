@@ -8,13 +8,13 @@ const cardThemes = [
     bg: 'bg-[#09211B]',
     text: 'text-cream',
     sub: 'text-sage',
-    pill: 'border-sage/30 bg-emerald/25 text-sand',
+    dot: 'bg-sand',
   },
   {
     bg: 'bg-sand',
     text: 'text-forest',
     sub: 'text-forest/80',
-    pill: 'border-forest/20 bg-cream/80 text-forest',
+    dot: 'bg-emerald',
   },
 ];
 
@@ -97,7 +97,7 @@ export function SkillsCarousel3D() {
                   transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
                   backfaceVisibility: 'visible',
                 }}
-                className={`absolute inset-0 flex flex-col justify-between rounded-2xl border border-sage/40 p-4 shadow-xl ${theme.bg} ${theme.text}`}
+                className={`absolute inset-0 flex flex-col justify-start gap-4 rounded-2xl border border-sage/40 p-4 shadow-xl ${theme.bg} ${theme.text}`}
               >
                 <div>
                   <span
@@ -110,16 +110,17 @@ export function SkillsCarousel3D() {
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <ul className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-[11px] font-medium">
                   {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${theme.pill}`}
-                    >
-                      {item}
-                    </span>
+                    <li key={item} className="flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${theme.dot}`}
+                      />
+                      <span className="truncate">{item}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             );
           })}

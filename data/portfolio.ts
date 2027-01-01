@@ -47,7 +47,7 @@ export const portfolioData = {
     },
     {
       category: "Backend",
-      items: ["Node.js", "Express.js", "FastAPI (Python)", "Nitro"],
+      items: ["Node.js", "Express.js", "FastAPI", "Nitro"],
     },
     {
       category: "Databases",

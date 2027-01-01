@@ -24,7 +24,7 @@ function ProjectVideo({ src, isCenter }: { src: string; isCenter: boolean }) {
       loop
       muted
       playsInline
-      className="h-full w-full bg-emerald object-contain"
+      className="h-full w-full bg-[#09211B] object-contain"
     />
   );
 }
@@ -135,7 +135,7 @@ export function FeaturedProjects() {
               animate={{ x, y, rotate, scale, opacity }}
               transition={{ type: 'spring', stiffness: 180, damping: 24 }}
             >
-              <div className="relative aspect-video w-full overflow-hidden bg-emerald">
+              <div className="relative aspect-video w-full overflow-hidden bg-[#09211B]">
                 {project.media?.type === 'video' ? (
                   <ProjectVideo src={project.media.src} isCenter={isCenter} />
                 ) : project.media?.type === 'image' ? (
