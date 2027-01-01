@@ -200,16 +200,38 @@ export function FeaturedProjects() {
               {activeProject.highlights[0]}
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-              {activeProject.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sage/50 bg-cream/90 px-3.5 py-1 font-mono text-xs font-medium text-forest shadow-xs transition-colors hover:border-emerald hover:bg-white"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
-                  {tech}
-                </span>
-              ))}
+            {/* Infinite Right-to-Left Tech Stack Ribbon */}
+            <div
+              className="mx-auto mt-6 w-full max-w-xl overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+              }}
+            >
+              <motion.div
+                key={`ribbon-${activeProject.title}`}
+                className="flex w-max items-center gap-3"
+                animate={{ x: ['0%', '-50%'] }}
+                transition={{
+                  duration: 16,
+                  repeat: Infinity,
+                  ease: 'linear',
+                }}
+              >
+                {[...activeProject.stack, ...activeProject.stack].map(
+                  (tech, i) => (
+                    <span
+                      key={`${tech}-${i}`}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sage/50 bg-cream/90 px-3.5 py-1 font-mono text-xs font-medium text-forest shadow-xs"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
+                      {tech}
+                    </span>
+                  )
+                )}
+              </motion.div>
             </div>
 
             {activeProject.url && activeProject.domain && (
