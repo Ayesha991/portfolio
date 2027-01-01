@@ -203,27 +203,33 @@ export function FeaturedProjects() {
               {activeProject.highlights[0]}
             </p>
 
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
               {activeProject.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md bg-sage/25 px-2.5 py-1 font-mono text-xs text-forest"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-sage/50 bg-cream/90 px-3.5 py-1 font-mono text-xs font-medium text-forest shadow-xs transition-colors hover:border-emerald hover:bg-white"
                 >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
                   {tech}
                 </span>
               ))}
             </div>
 
             {activeProject.url && activeProject.domain && (
-              <div className="mt-6">
+              <div className="mt-7">
                 <a
                   href={activeProject.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-cream transition-colors hover:bg-emerald"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-sand/40 bg-gradient-to-r from-forest to-emerald px-7 py-3 text-xs font-semibold uppercase tracking-widest text-cream shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   <span>Visit {activeProject.domain}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-sand transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    ↗
+                  </span>
                 </a>
               </div>
             )}
