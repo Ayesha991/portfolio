@@ -4,16 +4,17 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { HeroPixelGrid } from "@/components/HeroPixelGrid";
 import { SkillsMarquee } from "@/components/SkillsMarquee";
 import { HeroLouverReveal } from "@/components/HeroLouverReveal";
+import { TechEcosystemHub } from "@/components/TechEcosystemHub";
 
 export default function Home() {
   const { name, role, location, summary, contact, skills, projects, education } =
     portfolioData;
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-cream text-forest">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-cream text-forest">
       <CustomCursor />
-      {/* Dark-to-Light Hero Wrapper: Midnight Green (Left) -> Sage -> Cream (Right) */}
-      <div className="relative overflow-hidden bg-[linear-gradient(105deg,_#09211B_0%,_#123D32_38%,_#4A6E5D_64%,_#E6E4D8_84%,_#FAF8F1_100%)] text-cream">
+      {/* Dark-to-Light Sticky Hero Wrapper: stays pinned while content slides over it */}
+      <div className="sticky top-0 z-0 overflow-hidden bg-[linear-gradient(105deg,_#09211B_0%,_#123D32_38%,_#4A6E5D_64%,_#E6E4D8_84%,_#FAF8F1_100%)] text-cream">
         <HeroLouverReveal />
         <HeroPixelGrid />
 
@@ -160,7 +161,8 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1 rounded-t-[2.5rem] bg-cream shadow-[0_-24px_60px_rgba(9,33,27,0.22)]">
+        <TechEcosystemHub />
 
         {/* Skills Section */}
         <section id="skills" className="mx-auto max-w-6xl px-6 py-20">
@@ -320,7 +322,7 @@ export default function Home() {
       </main>
 
       {/* Contact & Footer */}
-      <footer id="contact" className="bg-forest text-cream">
+      <footer id="contact" className="relative z-10 bg-forest text-cream">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
