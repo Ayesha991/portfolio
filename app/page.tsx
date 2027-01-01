@@ -8,6 +8,7 @@ import { TechEcosystemHub } from "@/components/TechEcosystemHub";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { SkillsCarousel3D } from "@/components/SkillsCarousel3D";
 import { EducationTimeline } from "@/components/EducationTimeline";
+import { FooterLouver } from "@/components/FooterLouver";
 
 export default function Home() {
   const { name, role, location, summary, contact, skills, projects, education } =
@@ -178,59 +179,7 @@ export default function Home() {
       </main>
 
       {/* Contact & Footer */}
-      <footer id="contact" className="relative z-20 bg-forest text-cream">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
-            <div>
-              <h2 className="font-serif text-4xl font-semibold text-cream">
-                Let’s build something together.
-              </h2>
-              <p className="mt-3 max-w-md text-sm text-cream/80">
-                Open to full-stack engineering roles, freelance client
-                projects, and collaborations.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 text-sm">
-              <a
-                href={`mailto:${contact.email}`}
-                className="text-base font-medium text-sand transition-colors hover:text-cream"
-              >
-                {contact.email}
-              </a>
-              <a
-                href={`tel:${contact.phone}`}
-                className="text-cream/85 transition-colors hover:text-sand"
-              >
-                {contact.phone}
-              </a>
-              <div className="mt-2 flex items-center gap-5">
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sage transition-colors hover:text-cream"
-                >
-                  {contact.linkedinLabel} ↗
-                </a>
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sage transition-colors hover:text-cream"
-                >
-                  {contact.githubLabel} ↗
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-sage/20 pt-8 text-xs text-sage sm:flex-row">
-            <p>© 2027 {name}. All rights reserved.</p>
-            <p>Built with Next.js & Tailwind CSS</p>
-          </div>
-        </div>
-      </footer>
+      <FooterLouver />
     </div>
   );
 }
