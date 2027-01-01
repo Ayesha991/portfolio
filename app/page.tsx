@@ -169,10 +169,7 @@ export default function Home() {
         <section id="skills" className="mx-auto max-w-6xl px-6 py-20">
           <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-emerald">
-                Technical Stack
-              </p>
-              <h2 className="mt-2 font-serif text-4xl font-semibold text-forest">
+              <h2 className="font-serif text-4xl font-semibold text-forest">
                 Skills & Technologies
               </h2>
             </div>
@@ -211,10 +208,7 @@ export default function Home() {
 
         {/* Education Section */}
         <section id="education" className="mx-auto max-w-6xl px-6 py-20">
-          <p className="font-mono text-xs uppercase tracking-widest text-emerald">
-            Academic Background
-          </p>
-          <h2 className="mt-2 font-serif text-4xl font-semibold text-forest">
+          <h2 className="font-serif text-4xl font-semibold text-forest">
             Education
           </h2>
 
@@ -247,10 +241,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-sand">
-                Get in Touch
-              </p>
-              <h2 className="mt-2 font-serif text-4xl font-semibold text-cream">
+              <h2 className="font-serif text-4xl font-semibold text-cream">
                 Let’s build something together.
               </h2>
               <p className="mt-3 max-w-md text-sm text-cream/80">

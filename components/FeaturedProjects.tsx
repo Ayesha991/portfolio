@@ -59,10 +59,7 @@ export function FeaturedProjects() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-emerald">
-              Selected Work
-            </p>
-            <h2 className="mt-2 font-serif text-4xl font-semibold text-forest">
+            <h2 className="font-serif text-4xl font-semibold text-forest">
               Featured Projects
             </h2>
           </div>
