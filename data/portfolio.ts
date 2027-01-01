@@ -74,6 +74,10 @@ export const portfolioData = {
       title: "Teddy’s Crepes",
       domain: "teddyscrepes.ae",
       url: "https://teddyscrepes.ae",
+      media: {
+        type: "video",
+        src: "/videos/teddy's crepes.mp4",
+      },
       featured: true,
       stack: [
         "Nuxt 4",
@@ -93,6 +97,10 @@ export const portfolioData = {
     {
       title: "LegalLens",
       subtitle: "Digital Forensics & Case Evidence Platform (Final Year Project)",
+      media: {
+        type: "video",
+        src: "/videos/legallens.mp4",
+      },
       featured: true,
       stack: [
         "React",
@@ -116,6 +124,10 @@ export const portfolioData = {
       title: "Inspire Life Skills (ILE)",
       domain: "inspirelifeskills.com",
       url: "https://inspirelifeskills.com",
+      media: {
+        type: "video",
+        src: "/videos/inspirelifeskills.mp4",
+      },
       stack: [
         "MongoDB",
         "Express.js",
@@ -133,6 +145,10 @@ export const portfolioData = {
       title: "IPTS Global",
       domain: "iptsglobal.com",
       url: "https://iptsglobal.com",
+      media: {
+        type: "video",
+        src: "/videos/ipts.mp4",
+      },
       stack: [
         "React",
         "Node.js",
@@ -150,6 +166,10 @@ export const portfolioData = {
       title: "Nukhbat Al Itqan Technical Works (NAI)",
       domain: "naitechnical.com",
       url: "https://naitechnical.com",
+      media: {
+        type: "video",
+        src: "/videos/nai.mp4",
+      },
       stack: [
         "React 19",
         "TypeScript",

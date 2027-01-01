@@ -1,8 +1,33 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolioData, type Project } from '@/data/portfolio';
+
+function ProjectVideo({ src, isCenter }: { src: string; isCenter: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isCenter) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isCenter]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      loop
+      muted
+      playsInline
+      className="h-full w-full bg-[#09211B] object-contain"
+    />
+  );
+}
 
 export function FeaturedProjects() {
   const projects: Project[] = portfolioData.projects;
@@ -113,22 +138,15 @@ export function FeaturedProjects() {
               animate={{ x, y, rotate, scale, opacity }}
               transition={{ type: 'spring', stiffness: 180, damping: 24 }}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[linear-gradient(135deg,_#09211B_0%,_#123D32_50%,_#236B55_100%)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#09211B]">
                 {project.media?.type === 'video' ? (
-                  <video
-                    src={project.media.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
+                  <ProjectVideo src={project.media.src} isCenter={isCenter} />
                 ) : project.media?.type === 'image' ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={project.media.src}
                     alt={project.title}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col justify-between p-5">
